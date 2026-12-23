@@ -951,4 +951,6 @@ echo "==> Firewall:  $FIREWALL"
 echo "==> Container: $CONTAINER_NAME"
 echo ""
 
-exec "${CMD[@]}"
+# No exec: bash must outlive docker so the EXIT trap removes SSH_TMPDIR.
+# The script's exit status is docker's (last command / set -e).
+"${CMD[@]}"
